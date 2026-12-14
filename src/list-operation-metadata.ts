@@ -56,11 +56,15 @@ function findListItemSchema(
 ): JsonObject | undefined {
   if (depth > 12) return undefined;
   const resolved = resolveSchema(spec, schema);
-  if (resolved.type === "array") return asObject(resolved.items);
+  if (resolved.type === "array") {
+    return resolveSchema(spec, resolved.items);
+  }
 
   const properties = asObject(resolved.properties);
   const items = asObject(properties?.items);
-  if (items?.type === "array") return asObject(items.items);
+  if (items?.type === "array") {
+    return resolveSchema(spec, items.items);
+  }
 
   for (const key of ["oneOf", "anyOf", "allOf"] as const) {
     const variants = resolved[key];
