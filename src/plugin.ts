@@ -1,6 +1,7 @@
 import { $, toCase } from "@hey-api/openapi-ts";
 
 import type { ZodOperationDataPlugin } from "./types.js";
+import { getListOperationMetadata } from "./list-operation-metadata.js";
 
 const requestLayers = ["body", "headers", "path", "query"] as const;
 
@@ -166,6 +167,22 @@ export const handler: ZodOperationDataPlugin["Handler"] = ({ plugin }) => {
         .export()
         .assign(
           $($.fromValue(sortedMetadata, { layout: "pretty" })).as("const"),
+        ),
+    );
+  }
+
+  if (plugin.config.includeListOperationMetadata) {
+    const listOperationMetadata = getListOperationMetadata(plugin.context.spec);
+    const listMetadataSymbol = plugin.symbol("listOperationMetadata", {
+      getFilePath: () => "list-operations",
+    });
+    plugin.node(
+      $.const(listMetadataSymbol)
+        .export()
+        .assign(
+          $($.fromValue(listOperationMetadata, { layout: "pretty" })).as(
+            "const",
+          ),
         ),
     );
   }

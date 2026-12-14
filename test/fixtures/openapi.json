@@ -67,6 +67,52 @@
           }
         }
       }
+    },
+    "/widgets": {
+      "get": {
+        "operationId": "getWidgets",
+        "x-permissions": ["widgets:read"],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "type": "string",
+              "enum": ["name", "createdAt"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Widget page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "name": { "type": "string" }
+                        }
+                      }
+                    },
+                    "total": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

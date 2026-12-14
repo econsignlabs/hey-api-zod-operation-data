@@ -17,6 +17,14 @@ export type UserConfig = Plugin.Name<"zod-operation-data"> &
      * @default []
      */
     metadataFields?: string[];
+    /**
+     * Emit metadata for GET operations whose successful JSON response is a
+     * collection. The metadata includes the route, query parameter shapes,
+     * sortable keys and item response fields.
+     *
+     * @default false
+     */
+    includeListOperationMetadata?: boolean;
   };
 
 export type Config = Plugin.Name<"zod-operation-data"> &
@@ -24,6 +32,7 @@ export type Config = Plugin.Name<"zod-operation-data"> &
   Plugin.Exports & {
     requirePermissions: boolean;
     metadataFields: string[];
+    includeListOperationMetadata: boolean;
   };
 
 export type ZodOperationDataPlugin = DefinePlugin<

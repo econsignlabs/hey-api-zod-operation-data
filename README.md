@@ -84,6 +84,21 @@ The generated `operationMetadata` map is keyed by operation ID and preserves
 literal value types, so consumers can use
 `operationMetadata[operationId]?.["x-enterprise"]`.
 
+### List operation metadata
+
+Set `includeListOperationMetadata` to generate `list-operations.gen.ts` from
+the same OpenAPI input. It contains GET operations with collection responses,
+including each route path, query parameter types and enums, sort keys, and
+response item fields:
+
+```ts
+defineOperationData({ includeListOperationMetadata: true });
+```
+
+The generated `listOperationMetadata` map is intended for code that validates
+or builds behavior from list endpoint contracts. It is generated from the
+OpenAPI document and does not define UI columns.
+
 ### Migration
 
 `z*Data` exports are now plain objects rather than `z.object()` schemas. Pass `zPostWidgetData` directly instead of `zPostWidgetData.shape`. Read `operationId` directly instead of `operationId.value`, and pass `permissions` directly to authorization middleware. For runtime request validation, use the individual body, headers, path, or query schemas; metadata is not request data. Route wrappers that expect Zod metadata must update their input types to accept a string operation ID and `readonly string[]` permissions.

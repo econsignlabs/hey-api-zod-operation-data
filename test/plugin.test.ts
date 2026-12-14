@@ -27,7 +27,10 @@ describe("zod-operation-data", () => {
           requests: { shouldExtract: true },
           responses: true,
         },
-        defineConfig({ requirePermissions: true }),
+        defineConfig({
+          requirePermissions: true,
+          includeListOperationMetadata: true,
+        }),
       ],
     });
 
@@ -93,6 +96,21 @@ void [operationId, permissions, requiredPermissions, wrongOperation];
     expect(permissionsGen).toContain(
       "export type Permission = OperationPermissions[OperationId][number];",
     );
+
+    const listOperations = await readFile(
+      resolve(output, "list-operations.gen.ts"),
+      "utf8",
+    );
+    expect(listOperations).toContain("export const listOperationMetadata = {");
+    expect(listOperations).toContain("getWidgets: {");
+    expect(listOperations).toContain("path: '/widgets'");
+    expect(listOperations).toContain(
+      "sortKeys: [\n            'name',\n            'createdAt'",
+    );
+    expect(listOperations).toContain(
+      "responseFields: [\n            'id',\n            'name'",
+    );
+    expect(listOperations).toContain("queryParams: {");
   });
 
   it.each([

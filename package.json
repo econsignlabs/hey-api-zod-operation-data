@@ -1,6 +1,6 @@
 {
   "name": "@econsignlabs/hey-api-zod-operation-data",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "HeyAPI plugin that composes operation-level Zod schemas for server route handlers",
   "keywords": [
     "hey-api",

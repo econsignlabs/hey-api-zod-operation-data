@@ -8,6 +8,7 @@ export const defaultConfig: ZodOperationDataPlugin["Config"] = {
     includeInEntry: false,
     requirePermissions: false,
     metadataFields: [],
+    includeListOperationMetadata: false,
   },
   dependencies: ["@hey-api/typescript", "zod"],
   handler,
