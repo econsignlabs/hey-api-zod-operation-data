@@ -6,12 +6,14 @@ type UserConfig = Plugin.Name<"zod-operation-data"> &
   Plugin.UserExports & {
     requirePermissions?: boolean;
     metadataFields?: string[];
+    includeListOperationMetadata?: boolean;
   };
 type Config = Plugin.Name<"zod-operation-data"> &
   Plugin.Hooks &
   Plugin.Exports & {
     requirePermissions: boolean;
     metadataFields: string[];
+    includeListOperationMetadata: boolean;
   };
 type ZodOperationDataPlugin = DefinePlugin<UserConfig, Config, never, never>;
 
@@ -26,7 +28,7 @@ declare const defineConfig: (
   userConfig?: Omit<UserConfig, "name"> | undefined,
 ) => {
   config: _hey_api_shared0.ConfigTable<Omit<UserConfig, "name">, Config>;
-  name: string;
+  name: "zod-operation-data";
   api?: { [x: string]: unknown } | undefined;
   dependencies?: ReadonlyArray<_hey_api_shared0.AnyPluginName>;
   handler: (args: {
